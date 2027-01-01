@@ -17,7 +17,7 @@ namespace StarterAssets
 		public bool analogMovement;
 		public bool lookFromTouch;
 
-        [Header("Mouse Cursor Settings")]
+		[Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
 
@@ -29,7 +29,7 @@ namespace StarterAssets
 
 		public void OnLook(InputValue value)
 		{
-			if(cursorInputForLook)
+			if (cursorInputForLook)
 			{
 				lookFromTouch = false;
 				LookInput(value.Get<Vector2>());
@@ -47,11 +47,36 @@ namespace StarterAssets
 		}
 #endif
 
+		private void Update()
+		{
+#if ENABLE_INPUT_SYSTEM
+			bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+			bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+
+			if (escape && cursorLocked)
+			{
+				SetLocked(false);
+			}
+			else if ((click || escape) && !cursorLocked)
+			{
+				SetLocked(true);
+			}
+#endif
+		}
+
+		private void SetLocked(bool locked)
+		{
+			cursorLocked = locked;
+			cursorInputForLook = locked;
+			look = Vector2.zero;
+			SetCursorState(locked);
+		}
+
 
 		public void MoveInput(Vector2 newMoveDirection)
 		{
 			move = newMoveDirection;
-		} 
+		}
 
 		public void LookInput(Vector2 newLookDirection)
 		{
@@ -67,7 +92,7 @@ namespace StarterAssets
 		{
 			sprint = newSprintState;
 		}
-		
+
 		private void OnApplicationFocus(bool hasFocus)
 		{
 			SetCursorState(cursorLocked);
@@ -78,5 +103,4 @@ namespace StarterAssets
 			Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
 		}
 	}
-	
 }
