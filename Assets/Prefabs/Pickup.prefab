@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3719464969232511039}
   - component: {fileID: 937980129301166103}
   - component: {fileID: 9191755939930220437}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Pickup
   m_TagString: Pickup
   m_Icon: {fileID: 0}
@@ -177,3 +177,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9984535dd60a08549a4392734c5cadba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupItem
+  item: {fileID: 0}

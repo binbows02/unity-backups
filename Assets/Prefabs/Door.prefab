@@ -13,7 +13,9 @@ GameObject:
   - component: {fileID: 3570695392157320044}
   - component: {fileID: 3019394480506441250}
   - component: {fileID: 813381025496511901}
-  m_Layer: 0
+  - component: {fileID: 8292837641314807132}
+  - component: {fileID: 5389105677449144651}
+  m_Layer: 9
   m_Name: DoorMesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,6 +129,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorOpenClose
   speed: 1
   doorPrefab: {fileID: 0}
+  requiredItem: {fileID: 0}
+--- !u!114 &8292837641314807132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2732168562826582401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
+--- !u!208 &5389105677449144651
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2732168562826582401}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.5, y: 0.5, z: 0.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &6956364747947565599
 GameObject:
   m_ObjectHideFlags: 0
@@ -138,7 +177,7 @@ GameObject:
   - component: {fileID: 3736558942915440662}
   - component: {fileID: 1560806641198790638}
   - component: {fileID: 568370008746625384}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
